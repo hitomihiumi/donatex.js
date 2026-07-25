@@ -1,5 +1,6 @@
 import { Client } from '../src';
 const client = new Client();
+require('dotenv').config();
 
 client.on('ready', () => {
     console.log(`Login as ${client.user!.username}!`);
