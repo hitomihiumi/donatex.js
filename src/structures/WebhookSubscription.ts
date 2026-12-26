@@ -1,11 +1,11 @@
 import { Client } from '../client/Client';
 import { Base } from './Base';
-import { Webhook } from '../types';
+import { Webhook, WebhookEventType } from '../types';
 
 export class WebhookSubscription extends Base implements Webhook {
     public url: string;
-    public clientId: string;
-    public eventType: string;
+    public clientId: string | null;
+    public eventType: WebhookEventType;
     public isActive: boolean;
     public failureCount: number;
 
@@ -19,11 +19,12 @@ export class WebhookSubscription extends Base implements Webhook {
     }
 
     public async delete(): Promise<void> {
-        return await this.client.webhooks.delete(this.id);
+        await this.client.webhooks.delete(this.id);
+        this.isActive = false;
     }
 
     public async activate(): Promise<void> {
-        return await this.client.webhooks.activate(this.id);
+        await this.client.webhooks.activate(this.id);
         this.isActive = true;
         this.failureCount = 0;
     }

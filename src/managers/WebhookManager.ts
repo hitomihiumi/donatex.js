@@ -1,11 +1,11 @@
 import { BaseManager } from './BaseManager';
 import { WebhookSubscription } from '../structures/WebhookSubscription';
-import { Webhook, CreateWebhookResponse } from '../types';
+import { Webhook, CreateWebhookResponse, WebhookEventType } from '../types';
 
 export interface CreateWebhookOptions {
     url: string;
     secret: string;
-    eventType: 'DonationCreated';
+    eventType: WebhookEventType;
     clientId?: string;
 }
 
