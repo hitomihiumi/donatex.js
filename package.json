@@ -1,12 +1,17 @@
 {
   "name": "@hitomihiumi/donatex.js",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
-    "prepublishOnly": "npm run build",
-    "test": "npm run build && tsx test/test.ts"
+    "prepublishOnly": "pnpm build",
+    "test": "tsx --test \"test/unit/*.test.ts\"",
+    "test:live": "tsx test/test.ts",
+    "check:package": "node scripts/check-package.mjs"
   },
   "keywords": [
     "donatex",
@@ -17,6 +22,15 @@
   ],
   "author": "hitomihiumi",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hitomihiumi/donatex.js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hitomihiumi/donatex.js/issues"
+  },
+  "homepage": "https://github.com/hitomihiumi/donatex.js#readme",
+  "packageManager": "pnpm@10.15.1",
   "description": "donatex.js is a library that allows you to easily interact with the DonateX API",
   "dependencies": {
     "@microsoft/signalr": "^10.0.0"
@@ -25,6 +39,7 @@
     "@types/node": "^25.6.0",
     "dotenv": "^17.4.2",
     "tsx": "^4.23.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "ws": "^8.23.4"
   }
 }

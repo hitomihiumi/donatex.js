@@ -7,15 +7,15 @@
 
 `@hitomihiumi/donatex.js` is a simple, object-oriented Node.js library for interacting with the [**donatex.gg** API](https://donatex.gg/).
 
-It provides an intuitive, class-based approach to managing your donations, music queue, and webhooks.
+It provides an intuitive, class-based approach to managing your donations, alerts, goals, Donatophone timer, roulettes, music queue, and webhooks.
 
 ## Features
 
-* **Object-Oriented API:** Easily manage entities through dedicated managers (`client.donations`, `client.music`, `client.webhooks`).
+* **Object-Oriented API:** Easily manage entities through dedicated managers (`client.donations`, `client.goals`, `client.donatophone`, `client.roulettes`, `client.music`, `client.webhooks` and more).
 
-* **Entity Methods:** Perform actions directly on objects (e.g., `donation.skip()`, `webhook.delete()`).
+* **Entity Methods:** Perform actions directly on objects (e.g., `donation.skip()`, `donatophone.pause()`, `webhook.delete()`).
 
-* **Real-Time Gateway:** Built-in automatic connection to SignalR to listen for live donation events instantly.
+* **Real-Time Gateway:** Built-in automatic connection to SignalR to listen for live donation, goal, Donatophone and roulette events instantly.
 
 * **REST Client:** Built-in fetch-based HTTP client for robust interaction with API endpoints.
 
@@ -24,6 +24,8 @@ It provides an intuitive, class-based approach to managing your donations, music
 ## Installation
 
 ```bash
+pnpm add @hitomihiumi/donatex.js
+# or
 npm install @hitomihiumi/donatex.js
 ```
 
@@ -73,3 +75,24 @@ client.login('YOUR_DONATEX_API_TOKEN_HERE');
 
 * [Getting Started](docs/getting-started.md)
 * [API Reference](docs/api-reference.md)
+
+## Development
+
+The project uses [pnpm](https://pnpm.io/) (`corepack enable` picks the right version).
+
+```bash
+pnpm install
+pnpm build
+pnpm test           # unit tests, no token needed
+pnpm test:live      # connects to DonateX with TEST_TOKEN from .env
+pnpm check:package  # packs the library and loads it from a clean project
+```
+
+To release, bump `version` in `package.json`, get the commit into `master` and push a matching tag:
+
+```bash
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+GitHub Actions then publishes the package to npm and creates a GitHub release. It needs an `NPM_TOKEN` repository secret with publish rights.

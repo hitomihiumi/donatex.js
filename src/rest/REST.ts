@@ -1,3 +1,5 @@
+import { DonateXAPIError } from './DonateXAPIError';
+
 export class REST {
     private token!: string | null;
     private baseURL = 'https://donatex.gg/api';
@@ -26,7 +28,8 @@ export class REST {
         if (method === 'GET' && data) {
             Object.keys(data).forEach(key => {
                 if (data[key] !== undefined && data[key] !== null) {
-                    url.searchParams.append(key, String(data[key]));
+                    const value = data[key] instanceof Date ? data[key].toISOString() : String(data[key]);
+                    url.searchParams.append(key, value);
                 }
             });
         }
@@ -49,14 +52,13 @@ export class REST {
 
         if (!response.ok) {
             const errorText = await response.text().catch(() => response.statusText);
-            throw new Error(`[DonateX API Error] ${response.status} ${response.statusText}: ${errorText}`);
+            const retryAfter = Number(response.headers.get('Retry-After')) || null;
+            throw new DonateXAPIError(response.status, response.statusText, errorText, retryAfter);
         }
 
-        if (response.status === 204) {
-            return {} as T;
-        }
-
-        return await response.json() as T;
+        // Some endpoints answer 200 with an empty body, not only 204
+        const text = await response.text();
+        return (text ? JSON.parse(text) : {}) as T;
     }
 
     get<T>(endpoint: string, query?: any) { return this.request<T>('GET', endpoint, query); }
